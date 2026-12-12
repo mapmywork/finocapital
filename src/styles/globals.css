@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* ── Custom Theme ─────────────────────────────── */
+@theme {
+  --color-primary: #0756C7;
+  --color-primary-dark: #071B50;
+  --color-primary-light: #087CEB;
+  --color-brand-red: #E91D25;
+  --color-brand-orange: #F58220;
+  --color-brand-yellow: #FFD52A;
+  --color-surface: #F3F8FF;
+  --color-ink: #10182A;
+
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter Variable', 'Inter', sans-serif;
+  --font-kannada: 'Noto Sans Kannada Variable', 'Noto Sans Kannada', sans-serif;
+}
+
+/* ── Base ──────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+.font-kannada {
+  font-family: var(--font-kannada);
+}
+
+/* ── CTA gradient ─────────────────────────────── */
+.cta-gradient {
+  background: linear-gradient(135deg, var(--color-brand-red), var(--color-brand-orange));
+}
+
+.cta-gradient:hover {
+  background: linear-gradient(135deg, #d11a22, #e0751c);
+}
+
+/* ── Hero gradient ────────────────────────────── */
+.hero-gradient {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 60%, var(--color-primary-light) 100%);
+}
+
+/* ── Section alternating bg ───────────────────── */
+.section-light {
+  background: var(--color-surface);
+}
+
+/* ── Selection ────────────────────────────────── */
+::selection {
+  background: var(--color-primary);
+  color: #fff;
+}
