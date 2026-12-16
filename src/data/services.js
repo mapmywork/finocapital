@@ -1,4 +1,5 @@
 import {
+  Wallet,
   Briefcase,
   Home,
   Car,
@@ -9,6 +10,16 @@ import {
 } from 'lucide-react'
 
 const services = [
+  {
+    id: 'personal-loan',
+    title: 'Personal Loan',
+    kannadaTitle: 'ವೈಯುಕ್ತಿಕ ಸಾಲ',
+    icon: Wallet,
+    color: '#0756C7',
+    description:
+      'Explore personal financing options for medical, wedding, education, travel, or urgent household needs with flexible repayment guidance.',
+    image: '/images/personal-loan.jpg',
+  },
   {
     id: 'woman-loan',
     title: 'Woman Loan',
@@ -72,7 +83,7 @@ const services = [
   {
     id: 'mortgage-loan',
     title: 'Mortgage Loan',
-    kannadaTitle: 'ಬಂಧಕ ಸಾಲ',
+    kannadaTitle: 'ಅಡಮಾನ್ ಸಾಲ',
     icon: Building2,
     color: '#8E44AD',
     description:

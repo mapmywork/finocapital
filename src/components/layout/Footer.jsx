@@ -10,6 +10,7 @@ const quickLinks = [
 ]
 
 const loanLinks = [
+  'Personal Loan',
   'Woman Loan',
   'Business Loan',
   'Home Loan',

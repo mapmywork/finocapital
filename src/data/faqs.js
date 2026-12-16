@@ -2,7 +2,7 @@ const faqs = [
   {
     question: 'What loan services does FINO CAPITAL offer?',
     answer:
-      'FINO CAPITAL helps you explore different loan categories including Woman Loan, Business Loan, Home Loan, Vehicle Loan, Gold Loan, Agricultural Loan, and Mortgage Loan. We provide guidance and assistance throughout the enquiry and application process.',
+      'FINO CAPITAL helps you explore different loan categories including Personal Loan, Woman Loan, Business Loan, Home Loan, Vehicle Loan, Gold Loan, Agricultural Loan, and Mortgage Loan. We provide guidance and assistance throughout the enquiry and application process.',
   },
   {
     question: 'Who can enquire about a Woman Loan?',

@@ -24,6 +24,7 @@ const schema = z.object({
 })
 
 const loanCategories = [
+  'Personal Loan',
   'Woman Loan',
   'Business Loan',
   'Home Loan',
