@@ -7,9 +7,9 @@ const business = {
   tagline: 'Your Trusted Financial Partner',
   subtitle: 'Finance & Loan Services',
 
-  // ── Contact — replace with real details ───────
-  phone: '+91-XXXXXXXXXX',
-  whatsapp: '+91XXXXXXXXXX',          // digits only, no dashes
+  // ── Contact ───────────────────────────────────
+  phone: '+919981877382',
+  whatsapp: '919981877382',           // digits only for wa.me links
   email: 'info@finocapital.com',       // placeholder
   address: 'Bangalore, Karnataka, India', // placeholder
 

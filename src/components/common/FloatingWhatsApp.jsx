@@ -3,7 +3,8 @@ import { MessageCircle } from 'lucide-react'
 import business from '../../config/business'
 
 export default function FloatingWhatsApp() {
-  const url = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(business.whatsappMessage)}`
+  const whatsappNumber = business.whatsapp.replace(/\D/g, '')
+  const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(business.whatsappMessage)}`
 
   return (
     <motion.a
