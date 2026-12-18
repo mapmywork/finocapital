@@ -1,33 +1,44 @@
+import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/layout/Navbar'
-import Hero from './components/home/Hero'
-import TrustStrip from './components/home/TrustStrip'
-import ServicesSection from './components/home/ServicesSection'
-import WhyChooseUs from './components/home/WhyChooseUs'
-import AudienceSection from './components/home/AudienceSection'
-import ProcessSection from './components/home/ProcessSection'
-import AboutSection from './components/home/AboutSection'
-import FAQSection from './components/home/FAQSection'
-import ContactSection from './components/home/ContactSection'
 import Footer from './components/layout/Footer'
 import FloatingWhatsApp from './components/common/FloatingWhatsApp'
+import HomePage from './pages/HomePage'
+import EMICalculatorPage from './pages/EMICalculatorPage'
+import SanctionLetterPage from './pages/SanctionLetterPage'
+
+function ScrollManager() {
+  const { pathname, hash } = useLocation()
+
+  useEffect(() => {
+    if (hash) {
+      const id = hash.replace('#', '')
+      setTimeout(() => {
+        const el = document.getElementById(id)
+        if (el) el.scrollIntoView({ behavior: 'smooth' })
+      }, 60)
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }, [pathname, hash])
+
+  return null
+}
 
 export default function App() {
   return (
-    <>
+    <BrowserRouter>
+      <ScrollManager />
       <Navbar />
       <main>
-        <Hero />
-        <TrustStrip />
-        <ServicesSection />
-        <WhyChooseUs />
-        <AudienceSection />
-        <ProcessSection />
-        <AboutSection />
-        <FAQSection />
-        <ContactSection />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/emi-calculator" element={<EMICalculatorPage />} />
+          <Route path="/sanction-letter" element={<SanctionLetterPage />} />
+        </Routes>
       </main>
       <Footer />
       <FloatingWhatsApp />
-    </>
+    </BrowserRouter>
   )
 }

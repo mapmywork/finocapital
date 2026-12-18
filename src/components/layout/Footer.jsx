@@ -1,12 +1,15 @@
+import { Link } from 'react-router-dom'
 import { Phone, Mail, MapPin } from 'lucide-react'
 import Logo from '../common/Logo'
 import business from '../../config/business'
 
 const quickLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Our Services', href: '#services' },
-  { label: 'Contact Us', href: '#contact' },
+  { label: 'Home', to: '/#home' },
+  { label: 'About Us', to: '/#about' },
+  { label: 'Our Services', to: '/#services' },
+  { label: 'EMI Calculator', to: '/emi-calculator' },
+  { label: 'Sanction Letter', to: '/sanction-letter' },
+  { label: 'Contact Us', to: '/#contact' },
 ]
 
 const loanLinks = [
@@ -43,10 +46,10 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5">
               {quickLinks.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="text-sm text-white/70 hover:text-brand-yellow transition-colors">
+                <li key={l.to}>
+                  <Link to={l.to} className="text-sm text-white/70 hover:text-brand-yellow transition-colors">
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -60,9 +63,9 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {loanLinks.map((l) => (
                 <li key={l}>
-                  <a href="#services" className="text-sm text-white/70 hover:text-brand-yellow transition-colors">
+                  <Link to="/#services" className="text-sm text-white/70 hover:text-brand-yellow transition-colors">
                     {l}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
