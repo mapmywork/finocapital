@@ -19,8 +19,9 @@ const facilityOptions = [
   'Project Loan',
 ]
 
-const inputCls =
-  'w-full px-3.5 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition outline-none text-ink bg-white text-sm'
+const baseFieldCls =
+  'px-3.5 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary transition outline-none text-ink bg-white text-sm'
+const inputCls = `w-full ${baseFieldCls}`
 
 export default function SanctionLetterPage() {
   const [formData, setFormData] = useState({
@@ -40,7 +41,7 @@ export default function SanctionLetterPage() {
     tenureYears: '',
     verificationCharges: '',
     repName: '',
-    repContact: '',
+    repContact: business.phone,
   })
 
   const [downloading, setDownloading] = useState(false)
@@ -225,7 +226,7 @@ export default function SanctionLetterPage() {
 
       y += 6
       const repName = formData.repName || business.name
-      const repPhone = formData.repContact || business.phone
+      const repPhone = business.phone
       const closingText = `Please note that all submitted documents are subject to verification prior to disbursement of the requested loan amount. For any queries or assistance, please contact ${repName} (${repPhone}), Monday to Friday from 10:00 AM to 6:00 PM.`
       const closingLines = doc.splitTextToSize(closingText, pageWidth - 40)
       doc.text(closingLines, 20, y)
@@ -290,7 +291,7 @@ export default function SanctionLetterPage() {
                     name="applicantTitle"
                     value={formData.applicantTitle}
                     onChange={handleInputChange}
-                    className={`${inputCls} w-24 shrink-0`}
+                    className={`${baseFieldCls} w-24 shrink-0`}
                   >
                     <option value="Mr.">Mr.</option>
                     <option value="Mrs.">Mrs.</option>
@@ -302,7 +303,7 @@ export default function SanctionLetterPage() {
                     value={formData.applicantName}
                     onChange={handleInputChange}
                     placeholder="Full Name"
-                    className={inputCls}
+                    className={`flex-1 min-w-0 ${baseFieldCls}`}
                   />
                 </div>
               </div>
@@ -316,7 +317,7 @@ export default function SanctionLetterPage() {
                     name="guardianTitle"
                     value={formData.guardianTitle}
                     onChange={handleInputChange}
-                    className={`${inputCls} w-24 shrink-0`}
+                    className={`${baseFieldCls} w-24 shrink-0`}
                   >
                     <option value="S/o.">S/o.</option>
                     <option value="D/o.">D/o.</option>
@@ -328,7 +329,7 @@ export default function SanctionLetterPage() {
                     value={formData.guardianName}
                     onChange={handleInputChange}
                     placeholder="Guardian Full Name"
-                    className={inputCls}
+                    className={`flex-1 min-w-0 ${baseFieldCls}`}
                   />
                 </div>
               </div>
@@ -535,10 +536,10 @@ export default function SanctionLetterPage() {
                 <input
                   type="text"
                   name="repContact"
-                  value={formData.repContact}
-                  onChange={handleInputChange}
-                  placeholder={`e.g. ${business.phone}`}
-                  className={inputCls}
+                  value={business.phone}
+                  readOnly
+                  aria-readonly="true"
+                  className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg outline-none text-sm bg-gray-100 text-ink/70 cursor-not-allowed select-all"
                 />
               </div>
             </div>
