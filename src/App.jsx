@@ -35,6 +35,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/emi-calculator" element={<EMICalculatorPage />} />
           <Route path="/sanction-letter" element={<SanctionLetterPage />} />
+          <Route path="*" element={<HomePage />} />
         </Routes>
       </main>
       <Footer />

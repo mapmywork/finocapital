@@ -40,7 +40,7 @@ export default function SanctionLetterPage() {
     interestRate: '',
     tenureYears: '',
     verificationCharges: '',
-    repName: '',
+    repName: business.name,
     repContact: business.phone,
   })
 
@@ -225,7 +225,7 @@ export default function SanctionLetterPage() {
       )
 
       y += 6
-      const repName = formData.repName || business.name
+      const repName = business.name
       const repPhone = business.phone
       const closingText = `Please note that all submitted documents are subject to verification prior to disbursement of the requested loan amount. For any queries or assistance, please contact ${repName} (${repPhone}), Monday to Friday from 10:00 AM to 6:00 PM.`
       const closingLines = doc.splitTextToSize(closingText, pageWidth - 40)
@@ -522,10 +522,10 @@ export default function SanctionLetterPage() {
                 <input
                   type="text"
                   name="repName"
-                  value={formData.repName}
-                  onChange={handleInputChange}
-                  placeholder={`e.g. ${business.name} Advisor`}
-                  className={inputCls}
+                  value={business.name}
+                  readOnly
+                  aria-readonly="true"
+                  className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg outline-none text-sm bg-gray-100 text-ink/70 cursor-not-allowed select-all"
                 />
               </div>
 

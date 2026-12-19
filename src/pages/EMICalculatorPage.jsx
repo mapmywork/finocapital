@@ -29,6 +29,7 @@ export default function EMICalculatorPage() {
   })
 
   const [reportMeta, setReportMeta] = useState({
+    customerName: '',
     epcName: '',
     rmName: '',
     phoneNumber: '',
@@ -133,6 +134,7 @@ export default function EMICalculatorPage() {
         startY: 51,
         theme: 'plain',
         body: [
+          ['Customer Name', reportMeta.customerName || 'N/A'],
           ['EPC Name', reportMeta.epcName || 'N/A'],
           ['RM Name', reportMeta.rmName || 'N/A'],
           ['Phone Number', reportMeta.phoneNumber || 'N/A'],
@@ -237,7 +239,9 @@ export default function EMICalculatorPage() {
         })
       }
 
-      doc.save(`FINO_CAPITAL_EMI_Report_${formData.loanAmount || 'Loan'}.pdf`)
+      const rawName = (reportMeta.customerName || '').trim()
+      const safeName = rawName.replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '')
+      doc.save(`FINO_CAPITAL_EMI_Report_${safeName || formData.loanAmount || 'Loan'}.pdf`)
     } finally {
       setDownloading(false)
     }
@@ -577,7 +581,20 @@ export default function EMICalculatorPage() {
                 <h2 className="text-xl font-bold text-primary-dark">Download Report</h2>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div>
+                  <label className="block text-xs font-semibold text-ink/70 mb-1.5">
+                    Customer Name
+                  </label>
+                  <input
+                    type="text"
+                    name="customerName"
+                    value={reportMeta.customerName}
+                    onChange={handleReportChange}
+                    placeholder="Enter customer name"
+                    className={inputCls}
+                  />
+                </div>
                 <div>
                   <label className="block text-xs font-semibold text-ink/70 mb-1.5">
                     EPC Name
