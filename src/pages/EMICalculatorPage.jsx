@@ -31,7 +31,7 @@ export default function EMICalculatorPage() {
   const [reportMeta, setReportMeta] = useState({
     customerName: '',
     rmName: '',
-    phoneNumber: '',
+    phoneNumber: business.phone,
   })
 
   const [showAllMonths, setShowAllMonths] = useState(false)
@@ -615,7 +615,7 @@ export default function EMICalculatorPage() {
                     name="phoneNumber"
                     value={reportMeta.phoneNumber}
                     onChange={handleReportChange}
-                    placeholder="Enter phone number"
+                    placeholder={business.phone}
                     className={inputCls}
                   />
                 </div>
